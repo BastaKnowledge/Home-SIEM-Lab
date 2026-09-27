@@ -8,6 +8,7 @@ attacks from Kali Linux to test and improve detection.
 
 ## Architecture
 
+![Lab diagram](architecture/lab-diagram.png)
 
 | Host | OS | Role |
 |---|---|---|
