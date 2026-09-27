@@ -43,7 +43,7 @@ Full rules: `configs/local_rules.xml`]
 
 ## Repository Structure
 
-- `setup/` – step-by-step build guide
+- `setup/`(.setup/) – step-by-step build guide
 - `configs/` – agent config, Sysmon config, custom rules
 - `detections/` – one writeup per tested technique
 - `screenshots/` – dashboard evidence
