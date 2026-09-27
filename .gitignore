@@ -1,6 +1,22 @@
+# Secrets – never commit
 *.tar
 client.keys
 *.env
 secrets/
+*.key
+*.pem
+wazuh-passwords.txt
+
+# VMware files
 *.vmdk
 *.vmx
+*.vmem
+*.vmsn
+*.vmss
+*.nvram
+*.lck/
+
+# Windows / editor clutter
+Thumbs.db
+desktop.ini
+.vscode/
