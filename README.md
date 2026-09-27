@@ -8,7 +8,6 @@ attacks from Kali Linux to test and improve detection.
 
 ## Architecture
 
-![Lab diagram](architecture/lab-diagram.png)
 
 | Host | OS | Role |
 |---|---|---|
@@ -28,7 +27,7 @@ Wazuh · Sysmon · VMware Workstation · Kali Linux · Atomic Red Team · MITRE 
 
 | ATT&CK ID | Technique | Detected? | Details |
 |---|---|---|---|
-| T1110 | SSH brute force | [✅ / ❌ / ⚠️ custom rule] | [link to writeup] |
+| T1110 | SSH brute force | [✅ / ❌ / ⚠️ ] | [link to writeup] |
 | T1136 | Local admin account created | [ ] | [ ] |
 | T1059.001 | Encoded PowerShell | [ ] | [ ] |
 
