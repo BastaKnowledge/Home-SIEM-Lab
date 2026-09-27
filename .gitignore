@@ -1,0 +1,6 @@
+*.tar
+client.keys
+*.env
+secrets/
+*.vmdk
+*.vmx
