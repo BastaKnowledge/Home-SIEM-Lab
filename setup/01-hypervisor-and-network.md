@@ -40,7 +40,7 @@ VMnet2 was removed again in the Virtual Network Editor.
 | Gateway / DNS | 192.168.17.2 |
 | DHCP range | 192.168.17.128 – .254 |
 
-<!-- screenshot: Virtual Network Editor showing VMnet8 -> screenshots/01-vmware-network.png -->
+![Virtual Network Editor with VMnet8 as NAT network on 192.168.17.0/24](../screenshots/01-vmware-network.png)
 
 ### 3. Address plan
 All lab machines get a static IP below the DHCP range, so they never collide

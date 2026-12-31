@@ -75,8 +75,8 @@ sudo systemctl status wazuh-manager wazuh-indexer wazuh-dashboard --no-pager | g
 All three services are `active (running)`. The dashboard is reachable at
 `https://192.168.17.10` (self-signed certificate warning is expected).
 
-<!-- screenshot: dashboard after login -> screenshots/02-wazuh-dashboard.png -->
-<!-- screenshot: systemctl output -> screenshots/02-wazuh-services.png -->
+![Wazuh dashboard after first login, no agents registered yet](../screenshots/02-wazuh-dashboard.png)
+![Manager, indexer and dashboard all active (running)](../screenshots/02-wazuh-services.png)
 
 ## Problems & Fixes
 - **Installer is an XML file:** `bash wazuh-install.sh` failed with
