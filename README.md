@@ -18,7 +18,7 @@ attacks from Kali Linux to test and improve detection.
 | dc01 | Windows Server 2022 | Active Directory domain controller |
 | kali | Kali Linux | Attacker |
 
-All VMs run on VMware Workstation Pro in an isolated NAT network (192.168.50.0/24).
+All VMs run on VMware Workstation Pro in a NAT network (VMnet8, 192.168.17.0/24).
 
 ## Tools
 
