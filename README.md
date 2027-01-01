@@ -11,8 +11,8 @@ Status: in progress, phase 1 of 6 done.
 
 | Phase | Content | Status |
 |---|---|---|
-| 1 | Hypervisor, network, Wazuh server | ✅ done |
-| 2 | Windows and Linux endpoints, Sysmon | ⏳ next |
+| 1 | Hypervisor, network, Wazuh server | done |
+| 2 | Windows and Linux endpoints, Sysmon | next |
 | 3 | Attack simulation and detection writeups | not started |
 | 4 | Custom rules, alerting, index retention | not started |
 | 5 | Active Directory (dc01, lab.local) | not started |
