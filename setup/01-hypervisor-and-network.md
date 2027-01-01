@@ -1,9 +1,8 @@
-# 01 – Hypervisor and Network
+# 01: Hypervisor and network
 
-## Goal
-Run the whole lab as virtual machines on one Windows workstation, in a shared
-virtual network where the VMs can reach each other and the internet, but are
-not reachable from outside.
+The goal for this step: all lab machines run as VMs on my Windows PC, in one
+virtual network where they can see each other and reach the internet, but
+nothing outside can reach them.
 
 ## Host
 
@@ -14,23 +13,24 @@ not reachable from outside.
 | OS | Windows 11 |
 | Hypervisor | VMware Workstation Pro 26.0 (free for personal use) |
 
-Hyper-V is enabled on the host because WSL 2 and Docker Desktop need it.
-VMware then runs on top of the Windows Hypervisor Platform. This works, but it
-is slower than native VMware and caused one VM hang (see *Problems & Fixes*).
+Hyper-V stays on, because I use WSL 2 and Docker Desktop. VMware then runs on
+top of the Windows Hypervisor Platform. That works, but it's slower than plain
+VMware, and it probably caused the VM freeze described in
+[02](02-wazuh-server.md).
 
-## Steps
+## What I did
 
-### 1. Install VMware Workstation Pro
-Free for personal use since 2024, no license key needed.
+### VMware Workstation Pro
+It's been free for personal use since 2024, so I didn't need a license key.
 
-### 2. Choose the lab network
-The plan was a dedicated NAT network `192.168.50.0/24` on a new adapter
-(VMnet2). VMware Workstation on Windows only supports **one** NAT network,
-and that is the default VMnet8. A new VMnet can only be host-only, which has
-no internet access, and the Wazuh installer needs to download packages.
+### The lab network
+I wanted a separate NAT network `192.168.50.0/24` on a new adapter (VMnet2).
+That doesn't work: on Windows, VMware Workstation supports only one NAT
+network, and that's the default VMnet8. A new VMnet can only be host-only,
+which has no internet, and the Wazuh installer needs to download packages.
 
-Decision: the lab uses the default NAT network **VMnet8** and the unused
-VMnet2 was removed again in the Virtual Network Editor.
+So the lab uses VMnet8, and I removed VMnet2 again in the Virtual Network
+Editor.
 
 | Setting | Value |
 |---|---|
@@ -38,13 +38,13 @@ VMnet2 was removed again in the Virtual Network Editor.
 | Subnet | 192.168.17.0/24 |
 | Host adapter | 192.168.17.1 |
 | Gateway / DNS | 192.168.17.2 |
-| DHCP range | 192.168.17.128 – .254 |
+| DHCP range | 192.168.17.128 to .254 |
 
 ![Virtual Network Editor with VMnet8 as NAT network on 192.168.17.0/24](../screenshots/01-vmware-network.png)
 
-### 3. Address plan
-All lab machines get a static IP below the DHCP range, so they never collide
-with DHCP leases.
+### IP addresses
+Every lab machine gets a static IP below the DHCP range, so nothing collides
+with a DHCP lease.
 
 | Host | IP |
 |---|---|
@@ -54,7 +54,7 @@ with DHCP leases.
 | linux-client | 192.168.17.30 |
 | kali | 192.168.17.40 |
 
-### 4. Resource plan
+### Resources
 
 | VM | vCPU | RAM | Disk | Runs |
 |---|---|---|---|---|
@@ -64,16 +64,17 @@ with DHCP leases.
 | kali | 4 | 8 GB | 50 GB | during tests |
 | dc01 | 2 | 4 GB | 60 GB | from phase 5 |
 
-34 GB RAM in total, which leaves about 30 GB for the host. Disks are thin
-provisioned (not pre-allocated).
+That's 34 GB of RAM in total, which leaves about 30 GB for the host. The disks
+grow as needed instead of being allocated up front.
 
-## Verification
-- The Wazuh server downloads packages through the NAT gateway (apt, installer).
-- `ssh <user>@192.168.17.10` from the Windows host works.
+## Did it work?
+The Wazuh server downloads packages through the NAT gateway (apt and the
+installer both worked), and I can reach it with `ssh <user>@192.168.17.10`
+from Windows.
 
-## Problems & Fixes
-- **Only one NAT network:** Selecting NAT for a new VMnet is not possible on
-  Windows hosts → VMware limitation → lab moved to the default VMnet8.
+## Problems and fixes
+The NAT option was not available for a new VMnet. This is a VMware limitation
+on Windows hosts, so I moved the lab to the default VMnet8.
 
 ## Next
-[02 – Wazuh Server](02-wazuh-server.md)
+[02: Wazuh server](02-wazuh-server.md)

@@ -1,10 +1,11 @@
 # Home SOC Lab
 
-A virtualized security operations lab built on a single workstation.
-Wazuh SIEM collects logs from Windows and Linux endpoints, and I simulate
-attacks from Kali Linux to test and improve detection.
+I'm building a small company network on my own PC to learn how detection
+works in practice. A Wazuh SIEM collects logs from Windows and Linux machines,
+I attack them from Kali Linux, and then I write down what Wazuh caught and
+what it missed.
 
-**Status:** In progress – phase 1 of 6 done
+Status: in progress, phase 1 of 6 done.
 
 ## Progress
 
@@ -12,10 +13,10 @@ attacks from Kali Linux to test and improve detection.
 |---|---|---|
 | 1 | Hypervisor, network, Wazuh server | ✅ done |
 | 2 | Windows and Linux endpoints, Sysmon | ⏳ next |
-| 3 | Attack simulation and detection writeups | – |
-| 4 | Custom rules, alerting, index retention | – |
-| 5 | Active Directory (dc01, lab.local) | – |
-| 6 | Network layer (pfSense + Suricata, optional) | – |
+| 3 | Attack simulation and detection writeups | not started |
+| 4 | Custom rules, alerting, index retention | not started |
+| 5 | Active Directory (dc01, lab.local) | not started |
+| 6 | Network layer with pfSense and Suricata (optional) | not started |
 
 ## Architecture
 
@@ -29,45 +30,48 @@ attacks from Kali Linux to test and improve detection.
 | dc01 | Windows Server 2022 | 192.168.17.5 | Active Directory domain controller |
 | kali | Kali Linux | 192.168.17.40 | Attacker |
 
-All VMs run on VMware Workstation Pro in a NAT network (VMnet8, 192.168.17.0/24).
+Everything runs on VMware Workstation Pro in one NAT network (VMnet8, 192.168.17.0/24).
 
 ## Tools
 
 Wazuh · Sysmon · VMware Workstation · Kali Linux · Atomic Red Team · MITRE ATT&CK
 
-## Detection Results
+## Detection results
 
-Filled in during phase 3.
+I'll fill this in during phase 3.
 
 | ATT&CK ID | Technique | Detected? | Details |
 |---|---|---|---|
-| T1110 | SSH brute force | – | – |
-| T1136 | Local admin account created | – | – |
-| T1059.001 | Encoded PowerShell | – | – |
+| T1110 | SSH brute force | | |
+| T1136 | Local admin account created | | |
+| T1059.001 | Encoded PowerShell | | |
 
-## Custom Detection Rules
+## Custom detection rules
 
-Written in phase 4, based on the gaps found in phase 3.
-Full rules: `configs/local_rules.xml`
+These come in phase 4, written for whatever the default rules miss in phase 3.
+They will live in `configs/local_rules.xml`.
 
-## Lessons Learned
+## Lessons learned
 
-- **VMware allows only one NAT network on Windows** → a new VMnet could only be
-  host-only, without internet → the lab uses the default NAT network VMnet8.
-- **The Wazuh installer downloaded as an XML error page** → the generic `4.x`
-  URL returns `AccessDenied` → the installer is only available under versioned
-  paths like `/4.14/`. Checking the first line of a downloaded script before
-  running it with `sudo` would have caught this immediately.
-- **The Wazuh VM froze with RCU stall messages** → the guest got no CPU time
-  for about three minutes (likely VMware on top of Hyper-V and a suspend while
-  running) → fewer vCPUs, nested virtualization off, shut down VMs instead of
-  suspending them.
+My first plan was a separate NAT network for the lab. VMware on Windows only
+allows one NAT network, so any new VMnet can only be host-only, which has no
+internet. The lab now runs on the default NAT network, VMnet8.
 
-Details in the *Problems & Fixes* section of each [setup](setup/) file.
+The Wazuh installer I downloaded turned out to be an XML error page. The
+generic `4.x` URL returns `AccessDenied`, and the script is now only available
+under versioned paths like `/4.14/`. If I had looked at the first line of the
+file before running it with `sudo`, I would have seen it right away.
 
-## Repository Structure
+The Wazuh VM also froze once with RCU stall messages. The guest got no CPU
+time for about three minutes, most likely because VMware runs on top of
+Hyper-V and the VM had been suspended while running. I cut the vCPUs, turned
+off nested virtualization and now shut VMs down instead of suspending them.
 
-- [`setup/`](setup/) – step-by-step build guide
-- `configs/` – agent config, Sysmon config, custom rules (from phase 2)
-- `detections/` – one writeup per tested technique (from phase 3)
-- `screenshots/` – dashboard evidence
+More detail is in the "Problems and fixes" part of each [setup](setup/) file.
+
+## Repository structure
+
+- [`setup/`](setup/): how I built each part
+- `configs/`: agent config, Sysmon config, custom rules (from phase 2)
+- `detections/`: one writeup per tested technique (from phase 3)
+- `screenshots/`: dashboard evidence
